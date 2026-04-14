@@ -1,6 +1,6 @@
 # 🌤️ Meteo
 
-A modern weather application with a clean, Google-inspired claymorphism UI. Built with React, Vite, and Tailwind CSS.
+A modern, beautiful weather application with a clean, Google-inspired claymorphism UI. Built with React, Vite, and Tailwind CSS.
 
 ![React](https://img.shields.io/badge/React-19-blue)
 ![Vite](https://img.shields.io/badge/Vite-8-purple)
@@ -8,19 +8,31 @@ A modern weather application with a clean, Google-inspired claymorphism UI. Buil
 
 ## Features
 
-- **Current Weather** — Real-time temperature, humidity, wind speed, and daily high/low
-- **24-Hour Forecast** — Horizontally scrollable hourly forecast with weather icons
-- **7-Day Forecast** — Weekly outlook with gradient temperature range bars
+### Core Features
+- **🔍 City Search** — Search weather for any city worldwide with autocomplete
+- **📍 Geolocation** — Auto-detect user location and display local weather
+- **🌡️ Current Conditions** — Real-time temperature, humidity, wind speed, and weather description
+- **⏱️ Hourly Forecast** — 24-hour detailed weather with temperature, humidity, and wind
+- **📊 3-Hour Detail** — Detailed breakdown of the next 3 hours
+- **📈 16-Day Forecast** — Extended forecast with min/max temperatures and trend bars
+- **📉 Temperature Chart** — SVG line chart visualizing 24-hour temperature trends
+
+### UI/UX
+- **Claymorphism Design** — Soft, frosted-glass cards with inner highlights and outer shadows  
+- **Responsive Layout** — Mobile-first design that scales beautifully to desktop
+- **Multi-language** — English (🇬🇧) and French (🇫🇷) support
 - **WMO Weather Codes** — Human-readable weather descriptions with emoji icons
-- **Claymorphism UI** — Soft, frosted-glass cards with inner highlights and outer shadows
-- **Responsive** — Works on mobile and desktop
+- **Smooth Transitions** — Modern UI with glassmorphism and gradients
 
 ## Tech Stack
 
 - [React 19](https://react.dev) + [Vite](https://vite.dev)
 - [Tailwind CSS 4](https://tailwindcss.com) (via CDN)
 - [React Router 7](https://reactrouter.com)
-- [Open-Meteo API](https://open-meteo.com) — Free, no-key weather data
+- **APIs:**
+  - [Open-Meteo](https://open-meteo.com) — Free weather data (no API key needed)
+  - [Nominatim (OSM)](https://nominatim.org) — Reverse geocoding for location names
+  - [Geocoding API (Open-Meteo)](https://open-meteo.com/en/docs/geocoding-api) — City search
 
 ## Getting Started
 
@@ -35,26 +47,62 @@ npm run dev
 npm run build
 ```
 
-## API
+## Features Breakdown
 
-Weather data is fetched from the [Open-Meteo API](https://open-meteo.com):
+### 1. Search & Location
+- Type a city name to search with instant autocomplete
+- Click on a result to load weather for that city
+- Use the 📍 button to auto-detect your current location
+- Reverse geocoding shows city, region, and country
 
-```
-https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&daily=weather_code,temperature_2m_max,temperature_2m_min&hourly=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto
-```
+### 2. Current Conditions
+- Large temperature display with weather icon
+- Current humidity and wind speed
+- Today's high/low temperatures
+- Localized weather condition descriptions
 
-Default location: **Berlin, Germany** (52.52°N, 13.42°E)
+### 3. Short-term Forecast (Next 3 Hours)
+- Dedicated cards for each of the next 3 hours
+- Temperature, weather condition, humidity, and wind
+- Great for immediate planning
+
+### 4. 24-Hour Forecast
+- Horizontally scrollable hourly breakdown
+- Compact card design with time, icon, and temperature
+- See the full day's weather at a glance
+
+### 5. Extended Forecast (16 Days)
+- Daily forecast with min/max temperatures
+- Gradient temperature range bars for visual trend
+- Weather icons for each day
+
+### 6. Temperature Visualization
+- SVG line chart with area fill
+- Last 24 hours of temperature data
+- Grid lines and labeled axes
+- Data points every 3 hours
 
 ## Project Structure
 
 ```
 src/
-  main.jsx          # App entry point with Router
+  main.jsx          # React + Router entry point
   App.jsx           # Route definitions
-  index.css         # Global styles
+  index.css         # Global styles + scrollbar rules
   pages/
-    Home.jsx        # Main weather dashboard
+    Home.jsx        # Main weather dashboard (all features)
 ```
+
+## Multi-language Support
+
+The app automatically loads in English or French. Switch languages using the selector in the top-right corner. All labels, descriptions, weather conditions, and dates are translated.
+
+## Free, No Key Required
+
+All data comes from free APIs:
+- **Open-Meteo** — No authentication needed
+- **Nominatim** — Free reverse geocoding
+- No limits on requests for personal projects
 
 ## License
 
